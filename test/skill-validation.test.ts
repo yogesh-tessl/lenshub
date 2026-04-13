@@ -116,14 +116,23 @@ describe('SKILL.md frontmatter validation', () => {
       expect(fm?.description).toBeTruthy();
     });
 
-    test(`${skillName}: frontmatter has 'allowed-tools' list`, () => {
-      expect(Array.isArray(fm?.['allowed-tools'])).toBe(true);
-      expect((fm?.['allowed-tools'] as string[]).length).toBeGreaterThan(0);
+    test(`${skillName}: frontmatter has 'allowed-tools' field`, () => {
+      const at = fm?.['allowed-tools'];
+      expect(at).toBeTruthy();
+      // Accept both YAML list and comma-separated string (tessl-compatible)
+      if (Array.isArray(at)) {
+        expect(at.length).toBeGreaterThan(0);
+      } else {
+        expect(typeof at).toBe('string');
+        expect((at as string).length).toBeGreaterThan(0);
+      }
     });
 
     test(`${skillName}: all allowed-tools are valid Claude Code tool names`, () => {
-      const tools = fm?.['allowed-tools'] as string[] | undefined;
-      if (!tools) return;
+      const at = fm?.['allowed-tools'];
+      if (!at) return;
+      const raw = typeof at === 'string' ? (at as string).replace(/^"|"$/g, '') : '';
+      const tools = Array.isArray(at) ? at : raw.split(',').map(s => s.trim());
       const invalid = tools.filter(t => !VALID_TOOLS.has(t));
       expect(invalid).toEqual([]);
     });

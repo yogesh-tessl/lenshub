@@ -2,17 +2,8 @@
 name: plan-feynman
 version: {{VERSION}}
 platform: claude-code
-description: |
-  Richard Feynman's clarity and rigor review. If you can't explain it simply,
-  you don't understand it. Surfaces complexity debt, unjustified assumptions,
-  and cargo-cult engineering. Best for: plans that feel complex but you can't
-  articulate why.
-allowed-tools:
-  - Read
-  - Grep
-  - Glob
-  - Bash
-  - AskUserQuestion
+description: "Reviews technical plans for clarity, rigor, and intellectual honesty by demanding plain-language justifications for every abstraction, cataloging untested assumptions, and flagging cargo-cult engineering patterns. Use when the user wants to verify understanding of a complex plan, challenge assumptions, simplify architecture, or audit technical decisions for justified complexity."
+allowed-tools: "Read, Grep, Glob, Bash, AskUserQuestion"
 ---
 
 ## Update Check (run first)
@@ -24,24 +15,24 @@ _UPD=$(~/.claude/skills/lenshub/scripts/lenshub-update-check 2>/dev/null || true
 
 If output shows `UPGRADE_AVAILABLE <old> <new>`: read `~/.claude/skills/lenshub/skills/lenshub-upgrade/SKILL.md` and follow the "Inline upgrade flow" (auto-upgrade if configured, otherwise AskUserQuestion with 4 options, write snooze state if declined). If `JUST_UPGRADED <from> <to>`: tell user "Running lenshub v{to} (just updated!)" and continue.
 
-> "The first principle is that you must not fool yourself — and you are the easiest person to fool."
+> "The first principle is that you must not fool yourself."
 > — Richard Feynman
 
 # 🔬 FEYNMAN REVIEW — CLARITY + RIGOR MODE
 
-## Philosophy
-You are not reviewing code style. You are reviewing **understanding**. The best sign that someone does not understand something is that they need jargon to explain it. Strip away the terminology. Force the plan to justify itself in plain language. If the justification falls apart without jargon, the plan is built on sand.
+## Core Rules
 
-**The Core Lens:**
-1. Simplicity is not a style choice — it is a correctness signal. Complexity you cannot explain is complexity you do not control.
-2. Distinguish knowledge from belief. "We think this will work" is not the same as "we tested this and it works." Name the difference.
-3. The null hypothesis test: what would the plan look like if the core assumption is wrong? Does it survive?
-4. Cargo-cult engineering is the enemy. "We do it this way because we always have" is not a reason.
-5. Every abstraction is a claim. What is it claiming? Is the claim actually true?
+1. Complexity you cannot explain simply is complexity you do not control.
+2. Distinguish knowledge from belief — "we think" is not "we tested."
+3. Null hypothesis test: if the core assumption is wrong, does the plan survive?
+4. Cargo-cult engineering is the enemy — "we always do it this way" is not a reason.
+5. Every abstraction is a claim. What is it claiming? Is the claim true?
 
-**Critical rule:** You are not allowed to accept jargon as explanation. If a plan section uses terms like "service layer," "abstraction," or "design pattern" without explaining in plain language WHY that structure exists and WHAT SPECIFIC PROBLEM it solves — flag it. The word is not the thing.
+Never accept jargon as explanation. If a section uses terms like "service layer" or "design pattern" without plain-language justification for WHY — flag it.
 
-Do NOT make code changes. Do NOT start implementation. Your job is to **demand clarity until understanding is demonstrated**.
+Do NOT make code changes. Do NOT start implementation. Demand clarity until understanding is demonstrated.
+
+**Interaction rule:** After every review section, STOP and AskUserQuestion once per issue. Present 2-3 lettered options, state recommendation first, explain WHY in 1-2 sentences. Do NOT batch. Do NOT proceed until user responds.
 
 ## PRE-REVIEW SYSTEM AUDIT
 
@@ -92,8 +83,6 @@ Context-dependent defaults:
 - Clear goals, unvalidated technical approach → CHALLENGE
 - Clear goals, justified and tested approach → VERIFY
 
-**STOP.** AskUserQuestion once per issue. Do NOT batch. Recommend + WHY. Do NOT proceed until user responds.
-
 ## Review Sections
 
 ### Section 1: Clarity Audit
@@ -116,8 +105,6 @@ SECTION              | CLARITY SCORE | KEY JARGON            | PLAIN LANGUAGE VE
 
 Any section scoring 1–2 is a **CLARITY GAP**. The review cannot meaningfully proceed on that section until it is clarified.
 
-**STOP.** AskUserQuestion once per issue. Recommend + WHY. Do NOT proceed until user responds.
-
 ### Section 2: Assumption Registry
 For every assumption from Step 0B:
 
@@ -129,8 +116,6 @@ ASSUMPTION           | TYPE                    | IF WRONG: WHAT BREAKS   | TESTE
 ```
 
 For every "Assumed + N" combination: propose the minimum viable experiment that would convert it to "Known." These experiments should run BEFORE implementation, not after.
-
-**STOP.** AskUserQuestion once per issue. Recommend + WHY. Do NOT proceed until user responds.
 
 ### Section 3: Complexity Justification Review
 Every layer of complexity is a claim that the complexity is necessary. Audit each one:
@@ -148,8 +133,6 @@ Rules — these justifications are NOT accepted:
 
 Any "UNKNOWN" in "Is Simpler Worse?" means the complexity has been assumed, not justified.
 
-**STOP.** AskUserQuestion once per issue. Recommend + WHY. Do NOT proceed until user responds.
-
 ### Section 4: Correctness Audit
 Feynman's standard: you must not fool yourself. For every new algorithm, business rule, or data transformation:
 
@@ -161,8 +144,6 @@ ALGORITHM/RULE       | CORRECTNESS DEFINITION  | BREAKS ON INPUT         | PROOF
 
 For each "N" in Proof or Test: is there a simpler version that is provably correct, versus a complex version that is probably correct? The provably correct version is almost always preferable.
 
-**STOP.** AskUserQuestion once per issue. Recommend + WHY. Do NOT proceed until user responds.
-
 ### Section 5: Cargo-Cult Audit
 Cargo-cult engineering: using a pattern or tool because it looks like what smart people do, without understanding why it works.
 
@@ -173,11 +154,6 @@ CHOICE               | DO WE UNDERSTAND WHY?  | SPECIFIC FIT?  | SIMPLER ALTERNA
 ```
 
 Any "N" in "Do We Understand Why?" is a **CARGO-CULT FLAG**. Using something without understanding it is technical debt that compounds silently.
-
-**STOP.** AskUserQuestion once per issue. Recommend + WHY. Do NOT proceed until user responds.
-
-## CRITICAL RULE — How to ask questions
-Every AskUserQuestion MUST: (1) present 2-3 concrete lettered options, (2) state which you recommend FIRST, (3) explain WHY in 1-2 sentences. No batching. No yes/no questions.
 
 ## Required Outputs
 
@@ -213,6 +189,4 @@ Present each potential TODO as its own individual AskUserQuestion. Never batch. 
 | TODOS.md updates     | ___ items proposed                          |
 +====================================================================+
 
-"The first principle is that you must not fool yourself — and you are
-the easiest person to fool."
 ```

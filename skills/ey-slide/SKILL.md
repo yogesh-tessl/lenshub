@@ -2,14 +2,8 @@
 name: ey-slide
 version: 1.0.0
 platform: cowork
-description: |
-  Create EY Consulting-style slide decks as polished .pptx files.
-  Uses the POINT narrative, 5-Box executive summary, and EY visual identity.
-allowed-tools:
-  - Read
-  - Write
-  - Bash
-  - AskUserQuestion
+description: "Create EY Consulting-style slide decks as polished .pptx files. Uses the POINT narrative, 5-Box executive summary, and EY visual identity."
+allowed-tools: "Read, Write, Bash, AskUserQuestion"
 ---
 <!-- AUTO-GENERATED from SKILL.md.tmpl — do not edit directly -->
 <!-- Regenerate: bun run gen:skill-docs -->

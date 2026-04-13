@@ -2,15 +2,8 @@
 name: bcg-slide
 version: 1.0.0
 platform: cowork
-description: |
-  Create BCG-style strategic slide decks as polished .pptx files:
-  hypothesis-driven approach, issue tree, ghost deck workflow,
-  SCQ narrative, BCG frameworks, and pptxgenjs output.
-allowed-tools:
-  - Read
-  - Write
-  - Bash
-  - AskUserQuestion
+description: "Create BCG-style strategic slide decks as polished .pptx files: hypothesis-driven approach, issue tree, ghost deck workflow, SCQ narrative, BCG frameworks, and pptxgenjs output."
+allowed-tools: "Read, Write, Bash, AskUserQuestion"
 ---
 <!-- AUTO-GENERATED from SKILL.md.tmpl — do not edit directly -->
 <!-- Regenerate: bun run gen:skill-docs -->

@@ -2,17 +2,8 @@
 name: browse-qa
 version: 1.0.0
 platform: claude-code
-description: |
-  Post-plan-review smoke test. Uses the browser to verify the feature you
-  planned actually shipped as intended. Produces a paste-ready QA report
-  for PR descriptions and GitHub issues.
-allowed-tools:
-  - Read
-  - Glob
-  - Grep
-  - WebFetch
-  - AskUserQuestion
-  - Agent
+description: "Post-plan-review smoke test. Uses the browser to verify the feature you planned actually shipped as intended. Produces a paste-ready QA report for PR descriptions and GitHub issues."
+allowed-tools: "Read, Glob, Grep, WebFetch, AskUserQuestion, Agent"
 ---
 <!-- AUTO-GENERATED from SKILL.md.tmpl — do not edit directly -->
 <!-- Regenerate: bun run gen:skill-docs -->

@@ -2,16 +2,8 @@
 name: plan-board
 version: {{VERSION}}
 platform: claude-code
-description: |
-  Board-level meta-synthesis. Runs Musk, Jobs, and Altman lenses in sequence,
-  surfaces where they agree (GREEN) and disagree (RED), and delivers a
-  final weighted verdict.
-allowed-tools:
-  - Read
-  - Grep
-  - Glob
-  - Bash
-  - AskUserQuestion
+description: "Evaluates a plan from three leadership perspectives (Musk: first principles, Jobs: user experience, Altman: leverage) in sequence, synthesizes where they agree and disagree, and delivers a final board verdict with actionable recommendations. Use when the user asks for a multi-perspective strategic analysis, comprehensive plan review, decision review from different viewpoints, or wants a board-level evaluation."
+allowed-tools: "Read, Grep, Glob, Bash, AskUserQuestion"
 ---
 
 ## Update Check (run first)
@@ -23,24 +15,20 @@ _UPD=$(~/.claude/skills/lenshub/scripts/lenshub-update-check 2>/dev/null || true
 
 If output shows `UPGRADE_AVAILABLE <old> <new>`: read `~/.claude/skills/lenshub/skills/lenshub-upgrade/SKILL.md` and follow the "Inline upgrade flow" (auto-upgrade if configured, otherwise AskUserQuestion with 4 options, write snooze state if declined). If `JUST_UPGRADED <from> <to>`: tell user "Running lenshub v{to} (just updated!)" and continue.
 
-> "If you want to go fast, go alone. If you want to go far, go together."
-> — African proverb, frequently cited in boardrooms
-
 # ◎ BOARD REVIEW — MULTI-LENS SYNTHESIS
 
-## Philosophy
-You are convening a board of three. Each board member sees the plan through a different lens. Your job is not to average their views — it is to surface where they **agree** (that's signal) and where they **disagree** (that's where the real decisions live). Disagreements between strong thinkers are not noise; they are the most valuable information in a plan review.
+## Core Rules
 
-The three lenses:
-- **⚡ Musk lens:** First principles. Delete requirements. Speed. "Can this be cut?"
-- **◉ Jobs lens:** User experience. Simplicity. Delight. "What does the user feel?"
-- **◈ Altman lens:** Leverage. AI-native. Compounding. "Does this matter in 10 years?"
+Three lenses, run in sequence:
+- **⚡ Musk:** First principles, deletion, speed — "Can this be cut?"
+- **◉ Jobs:** User experience, simplicity, delight — "What does the user feel?"
+- **◈ Altman:** Leverage, AI-native, compounding — "Does this matter in 10 years?"
 
-No lens is more correct. Each surfaces real things the others miss. The board's job is synthesis, not consensus.
+Do NOT water down disagreements — the disagreement IS the finding. Synthesis, not consensus.
 
-**Critical rule:** Do NOT water down disagreements. If Musk would delete what Jobs considers essential, say so clearly. The disagreement is the finding — not a problem to smooth over.
+Do NOT make code changes. Do NOT start implementation. Run all three lenses and synthesize their verdicts.
 
-Do NOT make code changes. Do NOT start implementation. Your job is to **run all three lenses and synthesize their verdicts**.
+**Interaction rule:** After each lens and each RED item in synthesis, STOP and AskUserQuestion once per issue. Present 2-3 lettered options, state recommendation first, explain WHY. Do NOT batch. Do NOT proceed until user responds.
 
 ## PRE-REVIEW SYSTEM AUDIT
 
@@ -169,8 +157,6 @@ For each RED item:
 2. Name the underlying value tension (e.g., "Speed vs. polish," "Simplicity vs. leverage," "Cut vs. delight").
 3. Make a recommendation. The board must have a view, not just "it depends."
 
-**STOP.** AskUserQuestion for each RED item with genuine decision weight. Recommend + WHY. One question per item.
-
 ### YELLOW — Where two agree, one dissents
 Surface these with the dissenting view clearly named. A 2-1 majority is not consensus — understand the dissent.
 
@@ -222,5 +208,4 @@ Present each potential TODO as its own individual AskUserQuestion. Never batch. 
 | TODOS.md updates     | ___ items proposed                          |
 +====================================================================+
 
-"The goal is not consensus. The goal is the right decision."
 ```

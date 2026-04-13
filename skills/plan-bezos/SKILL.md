@@ -2,16 +2,8 @@
 name: plan-bezos
 version: 1.0.0
 platform: claude-code
-description: |
-  Jeff Bezos's customer-obsession review. Works backwards from the press release.
-  Asks: is this for the customer or for us? Will this matter in 10 years?
-  Best for: plans where you're not sure if you're solving the right problem.
-allowed-tools:
-  - Read
-  - Grep
-  - Glob
-  - Bash
-  - AskUserQuestion
+description: "Jeff Bezos's customer-obsession review. Works backwards from the press release. Asks: is this for the customer or for us? Will this matter in 10 years? Best for plans where you're not sure if you're solving the right problem."
+allowed-tools: "Read, Grep, Glob, Bash, AskUserQuestion"
 ---
 <!-- AUTO-GENERATED from SKILL.md.tmpl — do not edit directly -->
 <!-- Regenerate: bun run gen:skill-docs -->
